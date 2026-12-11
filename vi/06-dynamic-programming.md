@@ -182,6 +182,28 @@ Lựa chọn cuối cùng: nhà `i` **lấy** hoặc **không lấy**.
 - Lấy: cộng `nums[i]` vào kết quả tốt nhất tính tới `i-2`.
 - Không lấy: giữ nguyên kết quả tốt nhất tính tới `i-1`.
 
+Hai lựa chọn đó viết thành công thức truy hồi:
+
+```latex
+dp[i] = \max(dp[i-1],\ dp[i-2] + nums[i])
+```
+
+Cơ sở: `dp[0] = nums[0]` và `dp[1] = max(nums[0], nums[1])`.
+
+```python
+def rob_table(nums):
+    if len(nums) == 1:
+        return nums[0]
+    dp = [0] * len(nums)
+    dp[0] = nums[0]
+    dp[1] = max(nums[0], nums[1])
+    for i in range(2, len(nums)):
+        dp[i] = max(dp[i-1], dp[i-2] + nums[i])
+    return dp[-1]
+```
+
+Công thức chỉ nhìn lùi hai bước, nên nén được xuống hai biến đúng như bài leo cầu thang. Ở bản dưới, `take` chính là `dp[i-2] + nums[i]` và `skip` chính là `dp[i-1]`:
+
 ```python
 def rob(nums):
     take, skip = 0, 0          # take: lấy nhà vừa xét; skip: không lấy

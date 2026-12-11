@@ -182,6 +182,28 @@ Last choice: house `i` is **taken** or **not taken**.
 - Taken: add `nums[i]` to the best result up to `i-2`.
 - Not taken: keep the best result up to `i-1`.
 
+Those two choices written as a recurrence:
+
+```latex
+dp[i] = \max(dp[i-1],\ dp[i-2] + nums[i])
+```
+
+Base cases: `dp[0] = nums[0]` and `dp[1] = max(nums[0], nums[1])`.
+
+```python
+def rob_table(nums):
+    if len(nums) == 1:
+        return nums[0]
+    dp = [0] * len(nums)
+    dp[0] = nums[0]
+    dp[1] = max(nums[0], nums[1])
+    for i in range(2, len(nums)):
+        dp[i] = max(dp[i-1], dp[i-2] + nums[i])
+    return dp[-1]
+```
+
+The recurrence looks back only two steps, so it squeezes down to two variables exactly as in the stairs problem. In the version below, `take` is `dp[i-2] + nums[i]` and `skip` is `dp[i-1]`:
+
 ```python
 def rob(nums):
     take, skip = 0, 0          # take: rob the house just considered; skip: do not
