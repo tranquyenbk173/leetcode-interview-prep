@@ -259,6 +259,8 @@ Mẹo nhớ: **0/1 thì duyệt ngược, không giới hạn thì duyệt xuôi
 
 ### Biến thể hỏi đúng hay sai: chia mảng làm hai phần bằng nhau
 
+Đề bài ([LeetCode 416](https://leetcode.com/problems/partition-equal-subset-sum/)): cho một mảng số nguyên dương, hỏi có chia được mảng thành hai tập con có tổng bằng nhau hay không. Mỗi phần tử phải thuộc đúng một trong hai tập. Ví dụ `[1,5,11,5]` chia được thành `[11]` và `[1,5,5]`, còn `[1,2,3,5]` thì không.
+
 Khi đề chỉ hỏi "có đạt được không" thay vì "lớn nhất bao nhiêu", bảng chỉ cần kiểu `bool`.
 
 ```python

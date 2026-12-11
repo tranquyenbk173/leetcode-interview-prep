@@ -259,6 +259,8 @@ A mnemonic: **0/1 goes backwards, unbounded goes forwards.** The coin-change pro
 
 ### The yes/no variant: split an array into two equal halves
 
+The problem ([LeetCode 416](https://leetcode.com/problems/partition-equal-subset-sum/)): given an array of positive integers, decide whether it can be split into two subsets with equal sums. Every element must go into exactly one of the two subsets. For example `[1,5,11,5]` splits into `[11]` and `[1,5,5]`, while `[1,2,3,5]` does not split at all.
+
 When the problem only asks "is it achievable" rather than "what is the maximum", the table can be `bool`.
 
 ```python
