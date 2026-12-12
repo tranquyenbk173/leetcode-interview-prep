@@ -175,6 +175,8 @@ Ba câu hỏi phải trả lời trước khi viết:
 
 ### Tập con
 
+Đề bài ([LeetCode 78](https://leetcode.com/problems/subsets/)): cho một mảng số nguyên khác nhau đôi một, liệt kê mọi tập con của nó, kể cả tập rỗng và chính nó. Mảng n phần tử có 2ⁿ tập con, nên `[1,2,3]` cho 8 kết quả. Thứ tự liệt kê không quan trọng.
+
 ```python
 def subsets(nums):
     res, path = [], []
@@ -193,6 +195,8 @@ Với `[1,2,3]` cho ra 8 tập con, bắt đầu từ tập rỗng.
 Tham số `start` là thứ ngăn sinh ra tập trùng: nó buộc các phần tử được chọn theo thứ tự chỉ số tăng dần, nên `[1,2]` xuất hiện một lần chứ không kèm `[2,1]`.
 
 ### Hoán vị
+
+Đề bài ([LeetCode 46](https://leetcode.com/problems/permutations/)): cho một mảng số nguyên khác nhau đôi một, liệt kê mọi cách sắp xếp lại toàn bộ các phần tử. Mảng n phần tử có n! hoán vị, nên `[1,2,3]` cho 6 kết quả.
 
 Khác tập con ở chỗ thứ tự có nghĩa, nên không dùng `start` mà dùng mảng đánh dấu:
 

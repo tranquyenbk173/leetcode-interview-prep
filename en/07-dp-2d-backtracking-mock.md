@@ -175,6 +175,8 @@ Three questions to answer before writing it:
 
 ### Subsets
 
+The problem ([LeetCode 78](https://leetcode.com/problems/subsets/)): given an array of distinct integers, list every subset of it, the empty set and the whole array included. An array of n elements has 2ⁿ subsets, so `[1,2,3]` gives 8 results. The order they come in does not matter.
+
 ```python
 def subsets(nums):
     res, path = [], []
@@ -193,6 +195,8 @@ On `[1,2,3]` it produces 8 subsets, beginning with the empty set.
 The `start` parameter is what prevents duplicates: it forces the chosen elements to follow increasing index order, so `[1,2]` appears once rather than alongside `[2,1]`.
 
 ### Permutations
+
+The problem ([LeetCode 46](https://leetcode.com/problems/permutations/)): given an array of distinct integers, list every way of reordering all of its elements. An array of n elements has n! permutations, so `[1,2,3]` gives 6 results.
 
 These differ from subsets in that order matters, so instead of `start` you use a marker array:
 
