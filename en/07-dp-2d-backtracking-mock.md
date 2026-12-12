@@ -87,6 +87,8 @@ When a problem involves **two** sequences or strings, the state is usually a pai
 
 ### Longest common subsequence (LCS)
 
+The problem ([LeetCode 1143](https://leetcode.com/problems/longest-common-subsequence/)): given two strings, find the length of their longest common subsequence. A subsequence is what you get by deleting some characters without reordering the rest, so it need not be contiguous. For `"abcde"` and `"ace"` the longest common subsequence is `"ace"`, of length 3.
+
 Last choice: look at the two final characters `a[i-1]` and `b[j-1]`.
 
 - Equal: add them to the common subsequence, then step back on **both**.
@@ -108,6 +110,8 @@ def lcs(a, b):
 Verified by running it: `"abcde"` and `"ace"` give 3, two identical strings give 3, and two strings sharing no character give 0.
 
 ### Edit distance
+
+The problem ([LeetCode 72](https://leetcode.com/problems/edit-distance/)): given two strings, how few operations are needed to turn the first into the second, where an operation inserts, deletes or replaces a single character. Turning `"horse"` into `"ros"` takes 3: replace `h` with `r` giving `rorse`, delete the middle `r` giving `rose`, delete `e` giving `ros`.
 
 Same template, but the last choice has three operations instead of two, and this is the table worth memorising:
 
@@ -214,6 +218,8 @@ On `[1,2,3]` it produces 6 permutations. Note that the undo line restores both `
 ### Pruning
 
 Pruning means abandoning branches early when they cannot possibly lead to a solution. It does not change the complexity on paper, but it often decides whether you get a Time Limit Exceeded.
+
+The example below is [LeetCode 39](https://leetcode.com/problems/combination-sum/): given an array of distinct positive integers and a `target`, list every combination of those numbers that sums to exactly `target`. Each number may be used any number of times, but two combinations differing only in order count as one.
 
 ```python
 def combination_sum(candidates, target):

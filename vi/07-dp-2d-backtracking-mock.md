@@ -87,6 +87,8 @@ Khi đề có **hai** dãy hoặc hai chuỗi, trạng thái thường là một
 
 ### Dãy con chung dài nhất (LCS)
 
+Đề bài ([LeetCode 1143](https://leetcode.com/problems/longest-common-subsequence/)): cho hai chuỗi, tìm độ dài dãy con chung dài nhất của chúng. Dãy con là chuỗi thu được bằng cách xoá bớt một số kí tự mà không đổi thứ tự các kí tự còn lại, nên không cần liên tiếp. Với `"abcde"` và `"ace"`, dãy con chung dài nhất là `"ace"`, độ dài 3.
+
 Lựa chọn cuối cùng: nhìn hai kí tự cuối `a[i-1]` và `b[j-1]`.
 
 - Giống nhau: ghép chúng vào dãy chung, rồi lùi **cả hai**.
@@ -108,6 +110,8 @@ def lcs(a, b):
 Đã chạy thử: `"abcde"` và `"ace"` cho 3, hai chuỗi giống hệt cho 3, hai chuỗi không chung kí tự nào cho 0.
 
 ### Khoảng cách biên tập (edit distance)
+
+Đề bài ([LeetCode 72](https://leetcode.com/problems/edit-distance/)): cho hai chuỗi, hỏi cần ít nhất bao nhiêu thao tác để biến chuỗi thứ nhất thành chuỗi thứ hai, mỗi thao tác là chèn, xoá hoặc thay một kí tự. Từ `"horse"` sang `"ros"` cần 3 thao tác: thay `h` thành `r` được `rorse`, xoá `r` ở giữa được `rose`, xoá `e` được `ros`.
 
 Cùng khuôn, nhưng lựa chọn cuối cùng có ba thao tác thay vì hai, và đây là chỗ đáng thuộc:
 
@@ -214,6 +218,8 @@ Với `[1,2,3]` cho ra 6 hoán vị. Chú ý dòng hoàn tác phục hồi cả 
 ### Cắt nhánh
 
 Cắt nhánh là bỏ sớm những nhánh chắc chắn không dẫn tới lời giải. Nó không đổi độ phức tạp trên giấy nhưng thường quyết định việc có Time Limit hay không.
+
+Ví dụ dưới đây là [LeetCode 39](https://leetcode.com/problems/combination-sum/): cho một mảng số nguyên dương khác nhau đôi một và một số `target`, liệt kê mọi tổ hợp các số trong mảng có tổng đúng bằng `target`. Mỗi số được dùng bao nhiêu lần cũng được, nhưng hai tổ hợp chỉ khác nhau về thứ tự thì tính là một.
 
 ```python
 def combination_sum(candidates, target):
