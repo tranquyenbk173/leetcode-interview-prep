@@ -55,6 +55,8 @@ Mẹo đọc dòng `dp[c] += dp[c-1]`: tại thời điểm đó, `dp[c]` vẫn 
 
 ### Tổng nhỏ nhất
 
+Đề bài ([LeetCode 64](https://leetcode.com/problems/minimum-path-sum/)): cho một lưới số không âm, đi từ ô trên trái tới ô dưới phải, mỗi bước chỉ được xuống hoặc sang phải, sao cho tổng các số trên đường đi là nhỏ nhất. Với `[[1,3,1],[1,5,1],[4,2,1]]` đáp án là 7, theo đường 1 → 3 → 1 → 1 → 1 (sang phải hai bước rồi xuống hai bước).
+
 Cùng khuôn, đổi `+` thành `min` và cộng thêm giá trị ô hiện tại:
 
 ```python

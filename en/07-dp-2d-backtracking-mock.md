@@ -55,6 +55,8 @@ How to read the line `dp[c] += dp[c-1]`: at that moment `dp[c]` still holds the 
 
 ### Minimum path sum
 
+The problem ([LeetCode 64](https://leetcode.com/problems/minimum-path-sum/)): given a grid of non-negative numbers, walk from the top-left cell to the bottom-right one, moving only down or right, minimising the sum of the numbers along the path. For `[[1,3,1],[1,5,1],[4,2,1]]` the answer is 7, along 1 → 3 → 1 → 1 → 1 (two steps right, then two steps down).
+
 Same template, with `+` replaced by `min` and the current cell's value added:
 
 ```python
