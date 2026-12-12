@@ -115,11 +115,13 @@ The problem ([LeetCode 72](https://leetcode.com/problems/edit-distance/)): given
 
 Same template, but the last choice has three operations instead of two, and this is the table worth memorising:
 
-| Operation | Formula | Meaning |
-| --- | --- | --- |
-| Delete a character of string 1 | `dp[i-1][j] + 1` | Drop `a[i-1]` |
-| Insert a character into string 1 | `dp[i][j-1] + 1` | Add `b[j-1]` |
-| Replace a character | `dp[i-1][j-1] + 1` | Change `a[i-1]` into `b[j-1]` |
+| Operation | Consumes from string 1 | Consumes from string 2 | Formula | Meaning |
+| --- | --- | --- | --- | --- |
+| Delete a character of string 1 | 1 character | none | `dp[i-1][j] + 1` | Drop `a[i-1]` |
+| Insert a character into string 1 | none | 1 character | `dp[i][j-1] + 1` | Add `b[j-1]` |
+| Replace a character | 1 character | 1 character | `dp[i-1][j-1] + 1` | Change `a[i-1]` into `b[j-1]` |
+
+The rule behind all three rows: whichever side an operation consumes a character from is the side whose index goes down. Inserting takes no character from string 1, so `i` stays put — that is why it gives `dp[i][j-1]` rather than `dp[i-1][j-1]`.
 
 If the two final characters already match, no operation is needed: `dp[i][j] = dp[i-1][j-1]`.
 
@@ -198,7 +200,7 @@ The `start` parameter is what prevents duplicates: it forces the chosen elements
 
 The problem ([LeetCode 46](https://leetcode.com/problems/permutations/)): given an array of distinct integers, list every way of reordering all of its elements. An array of n elements has n! permutations, so `[1,2,3]` gives 6 results.
 
-These differ from subsets in that order matters, so instead of `start` you use a marker array:
+These differ from subsets in that order matters, so instead of `start` you use a flag array `used`, where `used[i]` says whether index `i` is currently sitting in `path`. `start` is a cursor that closes off every smaller index permanently, whereas a flag can be switched back off, so after undoing you can use an earlier index again — exactly what permutations need, since `[2,1,3]` has to reuse index 0 after index 1 has been chosen.
 
 ```python
 def permute(nums):

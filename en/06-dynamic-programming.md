@@ -253,6 +253,14 @@ Run on the very counterexample that broke greedy in session 5 (capacity 10; thre
 
 **Why `w` must be iterated backwards.** When computing `dp[w]`, you want `dp[w - weights[i]]` to be the previous round's value, i.e. not yet using item `i`. Going backwards, the smaller cells have not been overwritten in this round.
 
+Written out in two dimensions it is obvious:
+
+```latex
+dp[i][w] = \max(dp[i-1][w],\ dp[i-1][w - w_i] + v_i)
+```
+
+Both terms on the right read **row i-1**; neither reads row i. So the rule from part 2 that smaller states must already exist is guaranteed by the **outer** loop: before item `i` is considered, the whole of row i-1 is already sitting in the array. The inner `w` loop computes no smaller state, it only writes row i over row i-1 — and going backwards is what keeps row i-1's values from being overwritten before they are read.
+
 Going forwards is not a syntax error; it quietly solves a different problem: the **unbounded** knapsack. Try one item of weight 5 and value 4 with capacity 10: the correct version gives 4, the forward version gives 8, because it takes that item twice. This is the single most classic bug in the knapsack family.
 
 A mnemonic: **0/1 goes backwards, unbounded goes forwards.** The coin-change problem in part 3 allows a denomination to be used repeatedly, so it iterates forwards.
@@ -282,6 +290,8 @@ Verified by running it: `[1,5,11,5]` gives True, `[1,2,3,5]` gives False, `[2,2]
 Recognising that "split the array into two equal halves" *is* "pick a subset summing to half the total" is the hard part of this problem. The rest is the template.
 
 The complexity of both: O(n × cap) time, O(cap) space. Note that this is **pseudo-polynomial**: it depends on the value of `cap`, not on its number of digits, so a `cap` around 10⁹ is infeasible. Saying this in an interview earns credit.
+
+More concretely: complexity is measured against the input size, meaning the number of characters needed to write the input down. For an array of n numbers that size *is* n, so O(n²) is genuinely polynomial. But `cap = 1000000000` takes only 10 digits to write, while the algorithm runs n × 10⁹ steps. Adding one digit to `cap` makes the input exactly one character longer and the running time ten times larger — exponential in the number of digits, which is where the "pseudo" comes from. The interview consequence: read the constraint on `cap` or on the total, not only the one on n.
 
 ## 6. Recognising the pattern
 

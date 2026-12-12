@@ -253,6 +253,14 @@ Chạy thử với chính phản ví dụ của greedy ở ca 5 (sức chứa 10
 
 **Vì sao phải duyệt `w` ngược.** Khi tính `dp[w]`, ta muốn `dp[w - weights[i]]` là giá trị của vòng trước, tức chưa dùng món `i`. Duyệt ngược thì các ô nhỏ hơn chưa bị ghi đè trong vòng này.
 
+Viết ra dạng hai chiều thì rõ ngay:
+
+```latex
+dp[i][w] = \max(dp[i-1][w],\ dp[i-1][w - w_i] + v_i)
+```
+
+Cả hai số hạng bên phải đều đọc **hàng i-1**, không số hạng nào đọc hàng i. Nên quy tắc "trạng thái nhỏ hơn phải có sẵn" ở mục 2 được **vòng lặp ngoài** bảo đảm: trước khi xét món `i`, cả hàng i-1 đã nằm sẵn trong mảng. Vòng `w` bên trong không tính trạng thái nhỏ hơn, nó chỉ ghi hàng i lên chỗ của hàng i-1 — và duyệt ngược là để giữ giá trị hàng i-1 khỏi bị ghi đè trước khi kịp đọc.
+
 Duyệt xuôi không phải lỗi cú pháp, nó lặng lẽ giải một bài khác: ba lô **không giới hạn số lần lấy**. Thử một món nặng 5 giá trị 4 với sức chứa 10: bản đúng cho 4, bản duyệt xuôi cho 8 vì nó lấy món đó hai lần. Đây là lỗi kinh điển nhất của dạng ba lô.
 
 Mẹo nhớ: **0/1 thì duyệt ngược, không giới hạn thì duyệt xuôi.** Bài đổi tiền ở mục 3 cho phép dùng một mệnh giá nhiều lần, nên nó duyệt xuôi.
@@ -282,6 +290,8 @@ def can_partition(nums):
 Nhận ra được rằng "chia mảng làm hai phần bằng nhau" chính là "chọn một tập con có tổng bằng nửa tổng" là phần khó của bài. Phần còn lại là khuôn mẫu.
 
 Độ phức tạp cả hai bài: O(n × cap) thời gian, O(cap) bộ nhớ. Lưu ý đây là **giả đa thức**: nó phụ thuộc giá trị của `cap` chứ không phải số chữ số của nó, nên `cap` cỡ 10⁹ là không chạy nổi. Nói được điều này khi phỏng vấn là một điểm cộng.
+
+Nói cụ thể hơn: độ phức tạp được đo theo kích thước đầu vào, tức số kí tự cần để viết đầu vào ra. Với mảng n số thì kích thước đó chính là n, nên O(n²) là đa thức thật. Nhưng `cap = 1000000000` chỉ tốn 10 chữ số để viết, trong khi thuật toán chạy n × 10⁹ bước. Thêm một chữ số vào `cap` làm đầu vào dài thêm đúng một kí tự mà thời gian chạy tăng 10 lần — hàm mũ theo số chữ số, nên mới có chữ "giả". Hệ quả khi phỏng vấn: đọc ràng buộc của `cap` hoặc của tổng, không chỉ đọc n.
 
 ## 6. Nhận dạng dạng bài
 

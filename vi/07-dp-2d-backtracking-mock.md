@@ -115,11 +115,13 @@ def lcs(a, b):
 
 Cùng khuôn, nhưng lựa chọn cuối cùng có ba thao tác thay vì hai, và đây là chỗ đáng thuộc:
 
-| Thao tác | Công thức | Ý nghĩa |
-| --- | --- | --- |
-| Xoá kí tự của chuỗi 1 | `dp[i-1][j] + 1` | Bỏ `a[i-1]` |
-| Chèn kí tự vào chuỗi 1 | `dp[i][j-1] + 1` | Thêm `b[j-1]` |
-| Thay kí tự | `dp[i-1][j-1] + 1` | Đổi `a[i-1]` thành `b[j-1]` |
+| Thao tác | Tiêu thụ của chuỗi 1 | Tiêu thụ của chuỗi 2 | Công thức | Ý nghĩa |
+| --- | --- | --- | --- | --- |
+| Xoá kí tự của chuỗi 1 | 1 kí tự | không | `dp[i-1][j] + 1` | Bỏ `a[i-1]` |
+| Chèn kí tự vào chuỗi 1 | không | 1 kí tự | `dp[i][j-1] + 1` | Thêm `b[j-1]` |
+| Thay kí tự | 1 kí tự | 1 kí tự | `dp[i-1][j-1] + 1` | Đổi `a[i-1]` thành `b[j-1]` |
+
+Quy luật của cả ba dòng: thao tác tiêu thụ kí tự của bên nào thì chỉ số bên đó giảm. Chèn không lấy kí tự nào từ chuỗi 1 nên `i` giữ nguyên, đó là lí do nó ra `dp[i][j-1]` chứ không phải `dp[i-1][j-1]`.
 
 Nếu hai kí tự cuối đã giống nhau thì không tốn thao tác nào: `dp[i][j] = dp[i-1][j-1]`.
 
@@ -198,7 +200,7 @@ Tham số `start` là thứ ngăn sinh ra tập trùng: nó buộc các phần t
 
 Đề bài ([LeetCode 46](https://leetcode.com/problems/permutations/)): cho một mảng số nguyên khác nhau đôi một, liệt kê mọi cách sắp xếp lại toàn bộ các phần tử. Mảng n phần tử có n! hoán vị, nên `[1,2,3]` cho 6 kết quả.
 
-Khác tập con ở chỗ thứ tự có nghĩa, nên không dùng `start` mà dùng mảng đánh dấu:
+Khác tập con ở chỗ thứ tự có nghĩa, nên không dùng `start` mà dùng một mảng cờ `used`, trong đó `used[i]` cho biết chỉ số `i` có đang nằm trong `path` hay không. `start` là một con trỏ, đóng vĩnh viễn mọi chỉ số nhỏ hơn nó; còn cờ thì bật tắt được, nên sau khi hoàn tác bạn quay lại dùng được chỉ số cũ — đúng là thứ hoán vị cần, vì `[2,1,3]` phải dùng lại chỉ số 0 sau khi đã chọn chỉ số 1.
 
 ```python
 def permute(nums):
